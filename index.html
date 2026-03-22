@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>FaithLink</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #f4f2ff;
+      --panel-left: #f9f5ff;
+      --panel-right: #ffffff;
+      --accent: #7b5cdd;
+      --accent-soft: #e3dcff;
+      --accent-strong: #4a35b5;
+      --text-main: #222222;
+      --text-muted: #666666;
+      --border: #dddddd;
+      --danger: #d9534f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #fdfbff, #ece8ff);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 1100px;
+      min-height: 560px;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    /* VISTE */
+    .view {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+    .view.active {
+      display: grid;
+    }
+
+    /* LOGIN / REGISTER LAYOUT */
+    .auth-layout {
+      grid-template-columns: 1.2fr 1fr;
+    }
+
+    @media (max-width: 860px) {
+      .auth-layout {
+        grid-template-columns: 1fr;
+      }
+      .panel-left {
+        display: none;
+      }
+    }
+
+    .panel-left {
+      background: radial-gradient(circle at top left, #fefbff, #f0e7ff);
+      padding: 32px 32px 24px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      color: var(--accent-strong);
+      margin-bottom: 12px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 320px;
+      line-height: 1.4;
+    }
+
+    .illustration {
+      position: absolute;
+      inset: 120px 10px 10px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .orbit {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff, #e8ddff);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .halo {
+      position: absolute;
+      inset: 18px;
+      border-radius: 50%;
+      border: 1px dashed rgba(123, 92, 221, 0.35);
+    }
+
+    .floating {
+      position: absolute;
+      border-radius: 16px;
+      padding: 10px 12px;
+      background: #ffffff;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .floating-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+    }
+
+    .floating.book {
+      top: 10%;
+      left: -6%;
+      animation-delay: 0s;
+    }
+
+    .floating.question {
+      top: 60%;
+      right: -8%;
+      animation-delay: 1.2s;
+    }
+
+    .floating.world {
+      bottom: -4%;
+      left: 18%;
+      animation-delay: 2.4s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .center-symbol {
+      position: absolute;
+      inset: 35%;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff, #f3ecff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      color: var(--accent-strong);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .panel-right {
+      background: var(--panel-right);
+      padding: 32px 32px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .right-header {
+      margin-bottom: 18px;
+    }
+
+    .right-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .right-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .lang-select {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-select select {
+      font-size: 0.8rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fafafa;
+    }
+
+    .form {
+      margin-top: 10px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .label {
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      background: #fafafa;
+    }
+
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    .forgot {
+      text-align: right;
+      font-size: 0.75rem;
+      margin-top: 4px;
+      color: var(--accent-strong);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 12px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent-strong);
+      color: #ffffff;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #3a2a9d;
+    }
+
+    .or-divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .or-divider span {
+      flex: 1;
+      height: 1px;
+      background: #e0e0e0;
+    }
+
+    .social-btn {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+
+    .social-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+
+    .signup-hint {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .signup-link {
+      color: var(--accent-strong);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .tos {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.3;
+    }
+
+    .tos span {
+      color: var(--accent-strong);
+      cursor: pointer;
+    }
+
+    /* DASHBOARD / FEED */
+    .dashboard-layout {
+      grid-template-columns: 1.6fr 1fr;
+      background: #f7f5ff;
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dash-main {
+      padding: 20px 22px;
+      border-right: 1px solid #eee;
+      background: #f7f5ff;
+    }
+
+    .dash-sidebar {
+      padding: 20px 22px;
+      background: #ffffff;
+    }
+
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .dash-logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--accent-strong);
+    }
+
+    .dash-logo span {
+      color: var(--accent);
+    }
+
+    .dash-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #7b5cdd, #f3c96a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .user-info {
+      font-size: 0.8rem;
+    }
+
+    .user-name {
+      font-weight: 600;
+    }
+
+    .user-religion {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .ask-card {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .ask-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .ask-textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      resize: vertical;
+      min-height: 60px;
+      background: #fafafa;
+      margin-bottom: 8px;
+    }
+
+    .ask-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    .ask-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+    }
+
+    .btn-ask {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent-strong);
+      color: #ffffff;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .filter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .filter-tab.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+    }
+
+    .question-card {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .q-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .q-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .q-answer {
+      font-size: 0.8rem;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .q-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .q-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .votes {
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .votes button {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .sidebar-section {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .sidebar-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .topic-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.75rem;
+    }
+
+    .topic-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f0eef9;
+      color: #4b3aa8;
+      cursor: pointer;
+    }
+
+    .verse-card {
+      font-size: 0.8rem;
+      line-height: 1.4;
+      border-left: 3px solid var(--accent);
+      padding-left: 8px;
+    }
+
+    .verse-ref {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .logout-btn {
+      font-size: 0.75rem;
+      color: var(--accent-strong);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+
+    <!-- VIEW: LOGIN -->
+    <div class="view auth-layout active" id="view-login">
+      <div class="panel-left">
+        <div class="brand">Faith<span>Link</span></div>
+        <div class="subtitle">
+          Un luogo dove credenti di diverse tradizioni
+          possono fare domande, condividere versetti e
+          comprendere meglio la propria fede.
+        </div>
+
+        <div class="illustration">
+          <div class="orbit">
+            <div class="halo"></div>
+            <div class="center-symbol">?</div>
+
+            <div class="floating book">
+              <div class="floating-icon">📖</div>
+              <span>Bibbia · Torah · Corano</span>
+            </div>
+
+            <div class="floating question">
+              <div class="floating-icon">❓</div>
+              <span>Domande sincere sulla fede</span>
+            </div>
+
+            <div class="floating world">
+              <div class="floating-icon">🌍</div>
+              <span>Cristiani, ebrei, musulmani, cercatori…</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-right">
+        <div>
+          <div class="right-header">
+            <div class="right-title">Accedi a FaithLink</div>
+            <div class="right-subtitle">
+              Fai domande, condividi risposte e scopri come altri vivono la loro fede.
+            </div>
+
+            <div class="lang-select">
+              <span>Lingua:</span>
+              <select id="langSelect">
+                <option value="auto">Auto (browser)</option>
+                <option value="it">Italiano</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form">
+            <div class="field">
+              <div class="label" id="emailLabel">Email</div>
+              <input type="email" class="input" id="loginEmail" placeholder="la-tua-email@example.com" />
+            </div>
+
+            <div class="field">
+              <div class="label" id="passwordLabel">Password</div>
+              <input type="password" class="input" id="loginPassword" placeholder="La tua password" />
+              <div class="forgot" id="forgotText">Hai dimenticato la password?</div>
+            </div>
+
+            <button class="btn-primary" id="loginBtn">Accedi</button>
+
+            <div class="or-divider">
+              <span></span>
+              <div id="orText">oppure</div>
+              <span></span>
+            </div>
+
+            <button class="social-btn">
+              <div class="social-icon">G</div>
+              <span id="googleText">Continua con Google</span>
+            </button>
+
+            <button class="social-btn">
+              <div class="social-icon">f</div>
+              <span id="facebookText">Continua con Facebook</span>
+            </button>
+
+            <div class="signup-hint">
+              <span id="noAccountText">Non hai un account?</span>
+              <span class="signup-link" id="goToRegister">Iscriviti con email</span>
+            </div>
+
+            <div class="tos" id="tosText">
+              Continuando, dichiari di accettare i Termini di servizio e l’Informativa sulla privacy di FaithLink.
+            </div>
+          </div>
+        </div>
+
+        <div class="footer">
+          <a href="#">Chi siamo</a> ·
+          <a href="#">Privacy</a> ·
+          <a href="#">Termini</a> ·
+          <a href="#">Contatti</a> ·
+          <a href="#">Lingue</a> ·
+          <span>© FaithLink, 2026</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW: REGISTRAZIONE -->
+    <div class="view auth-layout" id="view-register">
+      <div class="panel-left">
+        <div class="brand">Faith<span>Link</span></div>
+        <div class="subtitle">
+          Crea il tuo profilo, scegli la tua lingua e, se vuoi, indica la tua tradizione di fede.
+        </div>
+
+        <div class="illustration">
+          <div class="orbit">
+            <div class="halo"></div>
+            <div class="center-symbol">✦</div>
+
+            <div class="floating book">
+              <div class="floating-icon">📜</div>
+              <span>Testi sacri e tradizioni</span>
+            </div>
+
+            <div class="floating question">
+              <div class="floating-icon">💬</div>
+              <span>Dialogo rispettoso</span>
+            </div>
+
+            <div class="floating world">
+              <div class="floating-icon">🤝</div>
+              <span>Comunità globale</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-right">
+        <div>
+          <div class="right-header">
+            <div class="right-title">Crea il tuo account</div>
+            <div class="right-subtitle">
+              Un solo profilo per esplorare domande, risposte e testimonianze da tutto il mondo.
+            </div>
+          </div>
+
+          <div class="form">
+            <div class="field">
+              <div class="label">Nome</div>
+              <input type="text" class="input" id="regName" placeholder="Il tuo nome" />
+            </div>
+
+            <div class="field">
+              <div class="label">Email</div>
+              <input type="email" class="input" id="regEmail" placeholder="la-tua-email@example.com" />
+            </div>
+
+            <div class="field">
+              <div class="label">Password</div>
+              <input type="password" class="input" id="regPassword" placeholder="Crea una password" />
+            </div>
+
+            <div class="field">
+              <div class="label">Conferma password</div>
+              <input type="password" class="input" id="regPassword2" placeholder="Ripeti la password" />
+            </div>
+
+            <div class="field">
+              <div class="label">Lingua preferita</div>
+              <select class="select" id="regLang">
+                <option value="it">Italiano</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <div class="label">Tradizione religiosa (opzionale)</div>
+              <select class="select" id="regReligion">
+                <option value="">Preferisco non indicare</option>
+                <option value="Cristianesimo">Cristianesimo</option>
+                <option value="Ebraismo">Ebraismo</option>
+                <option value="Islam">Islam</option>
+                <option value="Altra">Altra</option>
+              </select>
+            </div>
+
+            <button class="btn-primary" id="registerBtn">Registrati</button>
+
+            <div class="signup-hint">
+              Hai già un account?
+              <span class="signup-link" id="goToLogin">Accedi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer">
+          <a href="#">Chi siamo</a> ·
+          <a href="#">Privacy</a> ·
+          <a href="#">Termini</a> ·
+          <a href="#">Contatti</a> ·
+          <a href="#">Lingue</a> ·
+          <span>© FaithLink, 2026</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW: DASHBOARD / FEED -->
+    <div class="view dashboard-layout" id="view-dashboard">
+      <div class="dash-main">
+        <div class="dash-header">
+          <div class="dash-logo">Faith<span>Link</span></div>
+          <div class="dash-user">
+            <div class="avatar" id="avatarInitial">F</div>
+            <div class="user-info">
+              <div class="user-name" id="userName">Utente</div>
+              <div class="user-religion" id="userReligion">Tradizione non indicata</div>
+            </div>
+            <span class="logout-btn" id="logoutBtn">Esci</span>
+          </div>
+        </div>
+
+        <div class="ask-card">
+          <div class="ask-title">Fai una domanda alla comunità</div>
+          <textarea class="ask-textarea" id="askInput" placeholder="Es. Come posso fidarmi di Dio nelle difficoltà?"></textarea>
+          <div class="ask-footer">
+            <span class="pill">Domande su fede e vita</span>
+            <button class="btn-ask" id="askBtn">Pubblica domanda</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <span>Domande recenti</span>
+          <div class="filter-tabs" id="categoryTabs">
+            <div class="filter-tab active" data-cat="tutte">Tutte</div>
+            <div class="filter-tab" data-cat="Bibbia">Bibbia</div>
+            <div class="filter-tab" data-cat="Vita spirituale">Vita spirituale</div>
+            <div class="filter-tab" data-cat="Cristianesimo">Cristianesimo</div>
+            <div class="filter-tab" data-cat="Ebraismo">Ebraismo</div>
+            <div class="filter-tab" data-cat="Islam">Islam</div>
+          </div>
+        </div>
+
+        <div id="questionsList"></div>
+      </div>
+
+      <div class="dash-sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-title">Versetto / citazione del giorno</div>
+          <div class="verse-card" id="verseText">
+            “Venite a me, voi tutti che siete affaticati e oppressi, e io vi darò riposo.”
+            <div class="verse-ref" id="verseRef">Matteo 11:28</div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-title">Argomenti popolari</div>
+          <div class="topic-list">
+            <span class="topic-pill">Perdono</span>
+            <span class="topic-pill">Preghiera</span>
+            <span class="topic-pill">Vocazione</span>
+            <span class="topic-pill">Relazioni</span>
+            <span class="topic-pill">Dubbio e fede</span>
+            <span class="topic-pill">Testimonianze</span>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-title">Linee guida</div>
+          <ul style="list-style:none; padding-left:0; font-size:0.78rem; color:var(--text-muted);">
+            <li>• Rispetta le diverse tradizioni religiose.</li>
+            <li>• Niente insulti, odio o proselitismo aggressivo.</li>
+            <li>• Condividi con umiltà e sincerità.</li>
+            <li>• Ricorda: qui siamo per edificare, non per distruggere.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* =========================
+       TRADUZIONI BASE LOGIN
+       ========================= */
+    const translations = {
+      it: {
+        emailLabel: "Email",
+        emailPlaceholder: "la-tua-email@example.com",
+        passwordLabel: "Password",
+        passwordPlaceholder: "La tua password",
+        forgotText: "Hai dimenticato la password?",
+        loginBtn: "Accedi",
+        orText: "oppure",
+        googleText: "Continua con Google",
+        facebookText: "Continua con Facebook",
+        noAccountText: "Non hai un account?",
+        signupText: "Iscriviti con email",
+        tosText: "Continuando, dichiari di accettare i Termini di servizio e l’Informativa sulla privacy di FaithLink."
+      },
+      en: {
+        emailLabel: "Email",
+        emailPlaceholder: "your-email@example.com",
+        passwordLabel: "Password",
+        passwordPlaceholder: "Your password",
+        forgotText: "Forgot password?",
+        loginBtn: "Login",
+        orText: "or",
+        googleText: "Continue with Google",
+        facebookText: "Continue with Facebook",
+        noAccountText: "Don’t have an account?",
+        signupText: "Sign up with email",
+        tosText: "By continuing, you agree to FaithLink’s Terms of Service and Privacy Policy."
+      }
+    };
+
+    function detectBrowserLang() {
+      const userLang = (navigator.language || navigator.userLanguage || "en").toLowerCase();
+      if (userLang.startsWith("it")) return "it";
+      return "en";
+    }
+
+    function applyAuthLanguage(lang) {
+      const t = translations[lang] || translations.it;
+      document.getElementById("emailLabel").innerText = t.emailLabel;
+      document.getElementById("loginEmail").placeholder = t.emailPlaceholder;
+      document.getElementById("passwordLabel").innerText = t.passwordLabel;
+      document.getElementById("loginPassword").placeholder = t.passwordPlaceholder;
+      document.getElementById("forgotText").innerText = t.forgotText;
+      document.getElementById("loginBtn").innerText = t.loginBtn;
+      document.getElementById("orText").innerText = t.orText;
+      document.getElementById("googleText").innerText = t.googleText;
+      document.getElementById("facebookText").innerText = t.facebookText;
+      document.getElementById("noAccountText").innerText = t.noAccountText;
+      document.getElementById("goToRegister").innerText = t.signupText;
+      document.getElementById("tosText").innerText = t.tosText;
+    }
+
+    const langSelect = document.getElementById("langSelect");
+    let currentLang = detectBrowserLang();
+    applyAuthLanguage(currentLang);
+
+    langSelect.addEventListener("change", () => {
+      const value = langSelect.value;
+      if (value === "auto") {
+        currentLang = detectBrowserLang();
+      } else {
+        currentLang = value;
+      }
+      applyAuthLanguage(currentLang);
+    });
+
+    /* =========================
+       NAVIGAZIONE VISTE
+       ========================= */
+    const viewLogin = document.getElementById("view-login");
+    const viewRegister = document.getElementById("view-register");
+    const viewDashboard = document.getElementById("view-dashboard");
+
+    function showView(view) {
+      [viewLogin, viewRegister, viewDashboard].forEach(v => v.classList.remove("active"));
+      view.classList.add("active");
+    }
+
+    document.getElementById("goToRegister").addEventListener("click", () => {
+      showView(viewRegister);
+    });
+
+    document.getElementById("goToLogin").addEventListener("click", () => {
+      showView(viewLogin);
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      showView(viewLogin);
+    });
+
+    /* =========================
+       "BACKEND" FINT0 IN MEMORIA
+       (qui in futuro colleghi Firebase / Node / ecc.)
+       ========================= */
+    const fakeDB = {
+      users: [],
+      questions: [
+        {
+          id: 1,
+          title: "Come posso mantenere la fede quando non vedo risposte alle mie preghiere?",
+          category: "Vita spirituale",
+          answers: 3,
+          followers: 24,
+          bestAnswer: "A volte Dio lavora in silenzio. L’attesa non significa assenza, ma fiducia.",
+          author: "Marta",
+          votes: 12
+        },
+        {
+          id: 2,
+          title: "Qual è un versetto che ti ha sostenuto in un momento difficile?",
+          category: "Bibbia",
+          answers: 5,
+          followers: 41,
+          bestAnswer: "“Il Signore è il mio pastore: nulla mi mancherà” mi ricorda che non sono solo.",
+          author: "Luca",
+          votes: 20
+        },
+        {
+          id: 3,
+          title: "Come vivere la fede cristiana in un ambiente di lavoro ostile?",
+          category: "Cristianesimo",
+          answers: 2,
+          followers: 10,
+          bestAnswer: "Con coerenza, gentilezza e preghiera costante, senza imporre ma testimoniando.",
+          author: "Sara",
+          votes: 8
+        }
+      ]
+    };
+
+    let currentUser = null;
+
+    /* =========================
+       REGISTRAZIONE (FAKE)
+       ========================= */
+    const registerBtn = document.getElementById("registerBtn");
+    registerBtn.addEventListener("click", () => {
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const pass1 = document.getElementById("regPassword").value;
+      const pass2 = document.getElementById("regPassword2").value;
+      const lang = document.getElementById("regLang").value;
+      const religion = document.getElementById("regReligion").value;
+
+      if (!name || !email || !pass1 || !pass2) {
+        alert("Compila tutti i campi obbligatori.");
+        return;
+      }
+      if (pass1 !== pass2) {
+        alert("Le password non coincidono.");
+        return;
+      }
+
+      const exists = fakeDB.users.find(u => u.email === email);
+      if (exists) {
+        alert("Esiste già un account con questa email.");
+        return;
+      }
+
+      const newUser = { id: Date.now(), name, email, password: pass1, lang, religion };
+      fakeDB.users.push(newUser);
+      currentUser = newUser;
+      updateDashboardUser();
+      renderQuestions("tutte");
+      showView(viewDashboard);
+    });
+
+    /* =========================
+       LOGIN (FAKE)
+       ========================= */
+    const loginBtn = document.getElementById("loginBtn");
+    loginBtn.addEventListener("click", () => {
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPassword").value;
+
+      if (!email || !pass) {
+        alert("Inserisci email e password.");
+        return;
+      }
+
+      const user = fakeDB.users.find(u => u.email === email && u.password === pass);
+      if (!user) {
+        alert("Credenziali non valide (in questa demo devi prima registrarti).");
+        return;
+      }
+
+      currentUser = user;
+      updateDashboardUser();
+      renderQuestions("tutte");
+      showView(viewDashboard);
+    });
+
+    function updateDashboardUser() {
+      if (!currentUser) return;
+      document.getElementById("userName").innerText = currentUser.name;
+      document.getElementById("userReligion").innerText =
+        currentUser.religion ? currentUser.religion : "Tradizione non indicata";
+      document.getElementById("avatarInitial").innerText = currentUser.name.charAt(0).toUpperCase();
+    }
+
+    /* =========================
+       FEED DOMANDE
+       ========================= */
+    const questionsList = document.getElementById("questionsList");
+
+    function renderQuestions(category) {
+      questionsList.innerHTML = "";
+      let list = fakeDB.questions;
+      if (category && category !== "tutte") {
+        list = list.filter(q => q.category === category);
+      }
+
+      list
+        .sort((a, b) => b.votes - a.votes)
+        .forEach(q => {
+          const card = document.createElement("div");
+          card.className = "question-card";
+          card.innerHTML = `
+            <div class="q-title">${q.title}</div>
+            <div class="q-meta">${q.answers} risposte · ${q.followers} seguono · Categoria: ${q.category}</div>
+            <div class="q-answer">${q.bestAnswer}</div>
+            <div class="q-footer">
+              <div class="votes">
+                <button data-id="${q.id}" data-type="up">▲</button>
+                <span>${q.votes}</span>
+                <button data-id="${q.id}" data-type="down">▼</button>
+              </div>
+              <div class="q-actions">
+                <span class="chip">Segui</span>
+                <span class="chip">Rispondi</span>
+              </div>
+            </div>
+          `;
+          questionsList.appendChild(card);
+        });
+    }
+
+    questionsList.addEventListener("click", (e) => {
+      if (e.target.tagName.toLowerCase() === "button") {
+        const id = parseInt(e.target.getAttribute("data-id"));
+        const type = e.target.getAttribute("data-type");
+        const q = fakeDB.questions.find(q => q.id === id);
+        if (!q) return;
+        if (type === "up") q.votes++;
+        if (type === "down") q.votes--;
+        renderQuestions(currentCategory);
+      }
+    });
+
+    /* =========================
+       FILTRO CATEGORIE
+       ========================= */
+    const categoryTabs = document.getElementById("categoryTabs");
+    let currentCategory = "tutte";
+
+    categoryTabs.addEventListener("click", (e) => {
+      const tab = e.target.closest(".filter-tab");
+      if (!tab) return;
+      const cat = tab.getAttribute("data-cat");
+      currentCategory = cat;
+
+      document.querySelectorAll(".filter-tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+
+      renderQuestions(cat);
+    });
+
+    /* =========================
+       PUBBLICA DOMANDA (FAKE)
+       ========================= */
+    const askBtn = document.getElementById("askBtn");
+    askBtn.addEventListener("click", () => {
+      const text = document.getElementById("askInput").value.trim();
+      if (!text) {
+        alert("Scrivi una domanda prima di pubblicare.");
+        return;
+      }
+
+      const newQ = {
+        id: Date.now(),
+        title: text,
+        category: "Vita spirituale",
+        answers: 0,
+        followers: 1,
+        bestAnswer: "Nessuna risposta ancora. Sii il primo a condividere un pensiero guidato dalla tua fede.",
+        author: currentUser ? currentUser.name : "Anonimo",
+        votes: 0
+      };
+      fakeDB.questions.push(newQ);
+      document.getElementById("askInput").value = "";
+      renderQuestions(currentCategory);
+    });
+
+    /* =========================
+       NOTE PER IL BACKEND REALE
+       =========================
+       - Se usi Firebase:
+         - Includi gli script Firebase
+         - Inizializza app e auth
+         - Sostituisci fakeDB.users con createUserWithEmailAndPassword / signInWithEmailAndPassword
+         - Salva domande in Firestore (collezione "questions")
+
+       - Se usi Node.js + MongoDB:
+         - Crea API /register, /login, /questions, /vote
+         - Qui dentro, invece di fakeDB, fai fetch() alle tue API
+
+       - Se usi Flask + SQLite o PHP + MySQL:
+         - Stessa logica: endpoint REST e fetch dal front-end
+    */
+  </script>
+</body>
+</html>
+</html>
